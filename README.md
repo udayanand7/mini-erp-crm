@@ -6,10 +6,7 @@ A full-stack ERP/CRM system built for a wholesale/distribution business, coverin
 
 | | |
 |---|---|
-| Frontend | `[live frontend URL]` |
-| Backend API | `[live backend URL]` |
-| GitHub Repository | `[repository URL]` |
-| Screen Recording | `[recording URL]` |
+| Frontend | `[https://mini-erp-crm-khaki.vercel.app/]` |
 | API Collection | `postman/Mini-ERP-CRM.postman_collection.json` |
 
 ## Test Credentials
