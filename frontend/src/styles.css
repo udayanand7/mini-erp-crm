@@ -1,0 +1,109 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f4f6f8;
+  color: #1a1f36;
+}
+a { color: inherit; }
+
+.app-shell { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 220px;
+  background: #1a1f36;
+  color: #fff;
+  padding: 20px 12px;
+  flex-shrink: 0;
+}
+.sidebar h1 { font-size: 18px; margin: 0 0 24px 8px; }
+.sidebar nav a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #cbd2e1;
+  margin-bottom: 4px;
+  font-size: 14px;
+}
+.sidebar nav a.active, .sidebar nav a:hover { background: #2e3654; color: #fff; }
+.sidebar .role-badge {
+  margin: 16px 8px 0;
+  font-size: 11px;
+  color: #9aa4c4;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.main-content { flex: 1; padding: 24px; max-width: 1200px; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.logout-btn { background: none; border: 1px solid #d3d8e2; padding: 6px 14px; border-radius: 6px; cursor: pointer; color: #1a1f36; }
+.logout-btn:hover { background: #eef0f4; }
+
+.card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); margin-bottom: 20px; }
+
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #eef0f4; }
+th { color: #6b7280; font-weight: 600; font-size: 12px; text-transform: uppercase; }
+tr:hover td { background: #fafbfc; }
+
+.btn {
+  display: inline-block;
+  background: #4f5bd5;
+  color: #fff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  text-decoration: none;
+}
+.btn:hover { background: #3f4ab8; }
+.btn.secondary { background: #eef0f4; color: #1a1f36; }
+.btn.danger { background: #e5484d; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
+.form-field label { font-weight: 600; color: #444; }
+.form-field input, .form-field select, .form-field textarea {
+  padding: 8px 10px; border: 1px solid #d3d8e2; border-radius: 6px; font-size: 14px;
+}
+
+.badge { padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; display: inline-block; }
+.badge.lead { background: #fef3c7; color: #92400e; }
+.badge.active { background: #d1fae5; color: #065f46; }
+.badge.inactive { background: #f3f4f6; color: #6b7280; }
+.badge.draft { background: #e0e7ff; color: #3730a3; }
+.badge.confirmed { background: #d1fae5; color: #065f46; }
+.badge.cancelled { background: #fee2e2; color: #991b1b; }
+.badge.lowstock { background: #fee2e2; color: #991b1b; }
+
+.error-text { color: #e5484d; font-size: 13px; margin-top: 4px; }
+.toast {
+  position: fixed; top: 20px; right: 20px; background: #1a1f36; color: #fff;
+  padding: 12px 18px; border-radius: 8px; font-size: 14px; z-index: 1000; max-width: 360px;
+}
+.toast.error { background: #e5484d; }
+.toast.success { background: #16a34a; }
+
+.login-wrap { display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #1a1f36; }
+.login-card { background: #fff; padding: 32px; border-radius: 12px; width: 340px; }
+.login-card h1 { font-size: 20px; margin-bottom: 4px; }
+.login-card p { color: #6b7280; font-size: 13px; margin-bottom: 20px; }
+.login-card input { width: 100%; margin-bottom: 12px; padding: 10px; border: 1px solid #d3d8e2; border-radius: 6px; }
+.login-card .btn { width: 100%; padding: 10px; }
+
+.line-items-row { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; align-items: center; margin-bottom: 8px; }
+
+@media (max-width: 768px) {
+  .app-shell { flex-direction: column; }
+  .sidebar { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; }
+  .sidebar nav { display: flex; gap: 4px; }
+  .sidebar h1 { margin: 0; }
+  .sidebar .role-badge { display: none; }
+  .main-content { padding: 16px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .line-items-row { grid-template-columns: 1fr; }
+}

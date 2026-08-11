@@ -1,0 +1,146 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  SALES
+  WAREHOUSE
+  ACCOUNTS
+}
+
+enum CustomerType {
+  RETAIL
+  WHOLESALE
+  DISTRIBUTOR
+}
+
+enum CustomerStatus {
+  LEAD
+  ACTIVE
+  INACTIVE
+}
+
+enum MovementType {
+  IN
+  OUT
+}
+
+enum ChallanStatus {
+  DRAFT
+  CONFIRMED
+  CANCELLED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role
+  createdAt    DateTime @default(now())
+
+  customerNotes   CustomerNote[]
+  stockMovements  StockMovement[]
+  challansCreated Challan[]
+}
+
+model Customer {
+  id           String         @id @default(uuid())
+  name         String
+  mobile       String
+  email        String?
+  businessName String?
+  gstNumber    String?
+  type         CustomerType   @default(RETAIL)
+  address      String?
+  status       CustomerStatus @default(LEAD)
+  followUpDate DateTime?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  notes    CustomerNote[]
+  challans Challan[]
+
+  @@index([name])
+  @@index([mobile])
+}
+
+model CustomerNote {
+  id         String   @id @default(uuid())
+  customerId String
+  note       String
+  createdAt  DateTime @default(now())
+  createdBy  String
+
+  customer Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  author   User     @relation(fields: [createdBy], references: [id])
+}
+
+model Product {
+  id             String   @id @default(uuid())
+  name           String
+  sku            String   @unique
+  category       String?
+  unitPrice      Decimal  @db.Decimal(10, 2)
+  currentStock   Int      @default(0)
+  minStockAlert  Int      @default(0)
+  location       String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  stockMovements StockMovement[]
+  challanItems   ChallanItem[]
+
+  @@index([name])
+  @@index([sku])
+}
+
+model StockMovement {
+  id            String       @id @default(uuid())
+  productId     String
+  quantity      Int
+  movementType  MovementType
+  reason        String
+  createdBy     String
+  createdAt     DateTime     @default(now())
+
+  product Product @relation(fields: [productId], references: [id])
+  author  User    @relation(fields: [createdBy], references: [id])
+}
+
+model Challan {
+  id            String        @id @default(uuid())
+  challanNumber String        @unique
+  customerId    String
+  status        ChallanStatus @default(DRAFT)
+  totalQuantity Int           @default(0)
+  createdBy     String
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  customer Customer      @relation(fields: [customerId], references: [id])
+  author   User          @relation(fields: [createdBy], references: [id])
+  items    ChallanItem[]
+}
+
+model ChallanItem {
+  id        String  @id @default(uuid())
+  challanId String
+  productId String
+
+  // Snapshot fields: captured at the time the line item was added, so the
+  // challan reflects historical truth even if the product record changes later.
+  productNameSnapshot String
+  skuSnapshot         String
+  priceSnapshot       Decimal @db.Decimal(10, 2)
+  quantity            Int
+
+  challan Challan @relation(fields: [challanId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+}
